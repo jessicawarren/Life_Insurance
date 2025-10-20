@@ -1,0 +1,21 @@
+{
+  "name": "Insurance Cost Prediction & Company Profitability Analysis",
+  "dockerFile": "Dockerfile",
+  "context": "..",
+  "appPort": [
+    5000
+  ],
+  "settings": {
+    "python.pythonPath": "/usr/local/bin/python",
+    "python.autoComplete.extraPaths": [
+      "./src"
+    ]
+  },
+  "extensions": [
+    "ms-python.python",
+    "ms-toolsai.jupyter",
+    "esbenp.prettier-vscode"
+  ],
+  "postCreateCommand": "pip install -r requirements.txt",
+  "remoteUser": "vscode"
+}

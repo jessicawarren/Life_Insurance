@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: insurance-cost-prediction
+  labels:
+    app: insurance-cost-prediction
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: insurance-cost-prediction
+  template:
+    metadata:
+      labels:
+        app: insurance-cost-prediction
+    spec:
+      containers:
+      - name: insurance-cost-prediction
+        image: your-docker-image:latest
+        ports:
+        - containerPort: 80
+        env:
+        - name: ENVIRONMENT
+          value: "production"
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: db-secret
+              key: database-url
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "500m"
+          limits:
+            memory: "1Gi"
+            cpu: "1"
+      imagePullSecrets:
+      - name: regcred

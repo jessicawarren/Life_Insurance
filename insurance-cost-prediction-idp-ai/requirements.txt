@@ -1,0 +1,17 @@
+numpy
+pandas
+scikit-learn
+flask
+fastapi
+requests
+beautifulsoup4
+pytesseract
+boto3
+pytest
+jupyter
+matplotlib
+seaborn
+docker
+kubernetes
+pydantic
+sqlalchemy
